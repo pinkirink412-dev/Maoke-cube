@@ -3,195 +3,52 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Кубик Mao'ke — Проверка уровня</title>
+    <title>Mao'ke — Кубик</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-
-        body {
-            background: #1a2a1a;
-            color: #c8e6c9;
-            font-family: 'Georgia', serif;
-            padding: 16px;
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .container {
-            width: 100%;
-            max-width: 720px;
-        }
-
-        .emoji {
-            font-size: clamp(1.8rem, 6vw, 2.4rem);
-            text-align: center;
-            margin-bottom: 4px;
-            line-height: 1;
-        }
-
-        h1 {
-            color: #a5d6a7;
-            font-size: clamp(1.2rem, 4vw, 1.8rem);
-            text-align: center;
-            margin-bottom: 16px;
-            line-height: 1.3;
-            word-wrap: break-word;
-        }
-
-        .inputs {
-            display: flex;
-            flex-direction: column;
-            gap: 10px;
-            margin-bottom: 16px;
-        }
-
-        .input-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            background: #2e4a2e;
-            padding: 10px 12px;
-            border-radius: 12px;
-            border: 1px solid #4caf50;
-            gap: 10px;
-            width: 100%;
-        }
-
-        .input-row label {
-            font-size: clamp(0.9rem, 2.5vw, 1rem);
-            color: #a5d6a7;
-            white-space: nowrap;
-        }
-
-        .input-row input {
-            width: 80px;
-            flex-shrink: 0;
-            padding: 8px;
-            font-size: 1rem;
-            border-radius: 8px;
-            border: 2px solid #a5d6a7;
-            background: #1a2a1a;
-            color: #fff;
-            text-align: center;
-        }
-
-        button {
-            background: #4caf50;
-            color: #fff;
-            border: none;
-            padding: 16px;
-            font-size: clamp(1rem, 3vw, 1.2rem);
-            border-radius: 12px;
-            cursor: pointer;
-            width: 100%;
-            font-weight: bold;
-            margin-bottom: 12px;
-            transition: background 0.2s, transform 0.1s;
-        }
-
+        body { background: #1a2a1a; color: #c8e6c9; font-family: 'Georgia', serif; padding: 16px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+        .container { width: 100%; max-width: 720px; }
+        .maoke-menu { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; background: #2e4a2e; border: 1px solid #4caf50; border-radius: 12px; padding: 8px; margin-bottom: 16px; }
+        .maoke-menu a { color: #c8e6c9; text-decoration: none; padding: 8px 14px; border-radius: 8px; background: #1a2a1a; border: 1px solid #4caf50; font-size: 0.95rem; transition: background 0.2s; }
+        .maoke-menu a:hover { background: #4caf50; color: #fff; }
+        .emoji { font-size: clamp(1.8rem, 6vw, 2.4rem); text-align: center; margin-bottom: 4px; line-height: 1; }
+        h1 { color: #a5d6a7; font-size: clamp(1.2rem, 4vw, 1.8rem); text-align: center; margin-bottom: 16px; line-height: 1.3; word-wrap: break-word; }
+        .inputs { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+        .input-row { display: flex; justify-content: space-between; align-items: center; background: #2e4a2e; padding: 10px 12px; border-radius: 12px; border: 1px solid #4caf50; gap: 10px; width: 100%; }
+        .input-row label { font-size: clamp(0.9rem, 2.5vw, 1rem); color: #a5d6a7; white-space: nowrap; }
+        .input-row input { width: 80px; flex-shrink: 0; padding: 8px; font-size: 1rem; border-radius: 8px; border: 2px solid #a5d6a7; background: #1a2a1a; color: #fff; text-align: center; }
+        button { background: #4caf50; color: #fff; border: none; padding: 16px; font-size: clamp(1rem, 3vw, 1.2rem); border-radius: 12px; cursor: pointer; width: 100%; font-weight: bold; margin-bottom: 12px; transition: background 0.2s, transform 0.1s; }
         button:hover { background: #66bb6a; }
         button:active { transform: scale(0.98); }
-
-        .cube {
-            width: clamp(80px, 20vw, 120px);
-            height: clamp(80px, 20vw, 120px);
-            background: #2e4a2e;
-            border: 3px solid #a5d6a7;
-            border-radius: 20px;
-            margin: 0 auto 12px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: clamp(2rem, 6vw, 3rem);
-            color: #fff;
-            box-shadow: 0 0 20px #4caf50;
-            transition: transform 0.3s;
-        }
-
-        .result {
-            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
-            color: #ffd54f;
-            min-height: 70px;
-            padding: 12px;
-            background: #2e4a2e;
-            border-radius: 12px;
-            border: 1px solid #4caf50;
-            line-height: 1.4;
-            text-align: center;
-            margin-bottom: 12px;
-        }
-
+        .cube { width: clamp(80px, 20vw, 120px); height: clamp(80px, 20vw, 120px); background: #2e4a2e; border: 3px solid #a5d6a7; border-radius: 20px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: clamp(2rem, 6vw, 3rem); color: #fff; box-shadow: 0 0 20px #4caf50; transition: transform 0.3s; }
+        .result { font-size: clamp(0.95rem, 2.5vw, 1.1rem); color: #ffd54f; min-height: 70px; padding: 12px; background: #2e4a2e; border-radius: 12px; border: 1px solid #4caf50; line-height: 1.4; text-align: center; margin-bottom: 12px; }
         .result.success { color: #69f0ae; border-color: #69f0ae; }
         .result.fail { color: #ff5252; border-color: #ff5252; }
         .result.crit { color: #ffd700; border-color: #ffd700; }
         .result.fumble { color: #ff5252; border-color: #ff5252; }
-
-        table {
-            width: 100%;
-            border-collapse: collapse;
-            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
-            background: #2e4a2e;
-            border-radius: 12px;
-            overflow: hidden;
-            margin-bottom: 12px;
-        }
-
-        th, td {
-            padding: 8px 6px;
-            border: 1px solid #4caf50;
-            text-align: center;
-        }
-
+        table { width: 100%; border-collapse: collapse; font-size: clamp(0.8rem, 2.5vw, 0.95rem); background: #2e4a2e; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
+        th, td { padding: 8px 6px; border: 1px solid #4caf50; text-align: center; }
         th { background: #388e3c; color: #fff; }
-
-        .history-title {
-            font-size: 0.95rem;
-            color: #a5d6a7;
-            margin: 8px 0 4px;
-            text-align: center;
-        }
-
-        .history {
-            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
-            color: #c8e6c9;
-            background: #2e4a2e;
-            border: 1px solid #4caf50;
-            border-radius: 12px;
-            padding: 8px 12px;
-            text-align: center;
-        }
-
-        @media (min-width: 600px) {
-            .inputs {
-                flex-direction: row;
-                flex-wrap: nowrap;
-            }
-            .input-row {
-                flex: 1 1 0;
-            }
-        }
+        .history-title { font-size: 0.95rem; color: #a5d6a7; margin: 8px 0 4px; text-align: center; }
+        .history { font-size: clamp(0.8rem, 2.5vw, 0.95rem); color: #c8e6c9; background: #2e4a2e; border: 1px solid #4caf50; border-radius: 12px; padding: 8px 12px; text-align: center; }
+        @media (min-width: 600px) { .inputs { flex-direction: row; flex-wrap: nowrap; } .input-row { flex: 1 1 0; } }
     </style>
 </head>
 <body>
     <div class="container">
+        <nav class="maoke-menu">
+            <a href="index.html">🎲 Кубик</a>
+            <a href="classes.html">🛡️ Классы</a>
+            <a href="progression.html">📈 Прокачка</a>
+        </nav>
+
         <div class="emoji">🐉</div>
         <h1>Кубик Mao'ke: проверка Обращения с животными</h1>
 
         <div class="inputs">
-            <div class="input-row">
-                <label>Модификатор</label>
-                <input type="number" id="mod" value="4" min="-10" max="20">
-            </div>
-            <div class="input-row">
-                <label>Бонус за работы</label>
-                <input type="number" id="bonus" value="0" min="0" max="10">
-            </div>
-            <div class="input-row">
-                <label>DC (сложность)</label>
-                <input type="number" id="dc" value="18" min="10" max="30">
-            </div>
+            <div class="input-row"><label>Модификатор</label><input type="number" id="mod" value="4" min="-10" max="20"></div>
+            <div class="input-row"><label>Бонус за работы</label><input type="number" id="bonus" value="0" min="0" max="10"></div>
+            <div class="input-row"><label>DC (сложность)</label><input type="number" id="dc" value="18" min="10" max="30"></div>
         </div>
 
         <div class="cube" id="cube">?</div>
@@ -200,17 +57,8 @@
         <div class="result" id="result">Нажмите кнопку, чтобы бросить кубик</div>
 
         <table>
-            <thead>
-                <tr>
-                    <th>d20</th>
-                    <th>Модификатор</th>
-                    <th>Бонус</th>
-                    <th>Итог</th>
-                </tr>
-            </thead>
-            <tbody id="tableBody">
-                <tr><td colspan="4">—</td></tr>
-            </tbody>
+            <thead><tr><th>d20</th><th>Модификатор</th><th>Бонус</th><th>Итог</th></tr></thead>
+            <tbody id="tableBody"><tr><td colspan="4">—</td></tr></tbody>
         </table>
 
         <div class="history-title">Последние 5 бросков</div>
@@ -219,51 +67,26 @@
 
     <script>
         let history = [];
-
         function roll() {
             const mod = parseInt(document.getElementById('mod').value) || 0;
             const bonus = parseInt(document.getElementById('bonus').value) || 0;
             const dc = parseInt(document.getElementById('dc').value) || 18;
-
             const d20 = Math.floor(Math.random() * 20) + 1;
             const total = d20 + mod + bonus;
-
-            let resultText = '';
-            let resultClass = '';
-
-            if (d20 === 20) {
-                resultText = '🌟 КРИТИЧЕСКИЙ УСПЕХ! +50 ОР бонусом!';
-                resultClass = 'crit';
-            } else if (d20 === 1) {
-                resultText = '💀 КРИТИЧЕСКИЙ ПРОВАЛ! Потеря 100 ОР + Mao\'ke убегает!';
-                resultClass = 'fumble';
-            } else if (total >= dc) {
-                resultText = '✅ УСПЕХ! Уровень повышен.';
-                resultClass = 'success';
-            } else {
-                resultText = '❌ ПРОВАЛ. Помеха на следующую проверку.';
-                resultClass = 'fail';
-            }
-
+            let resultText = '', resultClass = '';
+            if (d20 === 20) { resultText = '🌟 КРИТИЧЕСКИЙ УСПЕХ! +50 ОР бонусом!'; resultClass = 'crit'; }
+            else if (d20 === 1) { resultText = '💀 КРИТИЧЕСКИЙ ПРОВАЛ! Потеря 100 ОР + Mao\'ke убегает!'; resultClass = 'fumble'; }
+            else if (total >= dc) { resultText = '✅ УСПЕХ! Уровень повышен.'; resultClass = 'success'; }
+            else { resultText = '❌ ПРОВАЛ. Помеха на следующую проверку.'; resultClass = 'fail'; }
             const cube = document.getElementById('cube');
             cube.style.transform = 'rotate(360deg)';
             setTimeout(() => cube.style.transform = 'rotate(0deg)', 300);
             cube.textContent = d20;
-
             const resultDiv = document.getElementById('result');
             resultDiv.textContent = resultText;
             resultDiv.className = 'result ' + resultClass;
-
             const tbody = document.getElementById('tableBody');
-            tbody.innerHTML = `
-                <tr>
-                    <td style="font-size:1.2em; color:#ffd54f; font-weight:bold;">${d20}</td>
-                    <td>${mod >= 0 ? '+' : ''}${mod}</td>
-                    <td>+${bonus}</td>
-                    <td style="font-weight:bold; color:${resultClass === 'success' || resultClass === 'crit' ? '#69f0ae' : '#ff5252'};">${total}</td>
-                </tr>
-            `;
-
+            tbody.innerHTML = `<tr><td style="font-size:1.2em;color:#ffd54f;font-weight:bold;">${d20}</td><td>${mod >= 0 ? '+' : ''}${mod}</td><td>+${bonus}</td><td style="font-weight:bold;color:${resultClass === 'success' || resultClass === 'crit' ? '#69f0ae' : '#ff5252'};">${total}</td></tr>`;
             history.unshift(`${d20} (итог ${total})`);
             if (history.length > 5) history.pop();
             document.getElementById('history').textContent = history.join(' • ');
