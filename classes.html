@@ -128,7 +128,6 @@
         .footer { text-align: center; font-size: 0.8rem; color: #b8a97a; margin-top: 20px; }
         .tags { text-align: center; color: #8c7a4b; font-size: 0.85rem; margin-top: 10px; }
 
-        /* --- Форма регистрации --- */
         .hero-form {
             background: rgba(58, 48, 32, 0.85);
             border: 1px solid #8c7a4b;
@@ -153,6 +152,7 @@
         }
 
         .form-row label { font-size: 0.9rem; color: #d8c89a; }
+        .form-row label .req { color: #d97a6a; }
 
         .form-row input,
         .form-row select {
@@ -170,6 +170,11 @@
             outline: none;
             border-color: #f0c060;
             box-shadow: 0 0 8px rgba(240, 192, 96, 0.4);
+        }
+
+        .form-row input.invalid {
+            border-color: #d97a6a;
+            box-shadow: 0 0 8px rgba(217, 122, 106, 0.5);
         }
 
         .form-grid {
@@ -273,7 +278,7 @@
             <h2>📜 Регистрация героя</h2>
             <div class="form-grid">
                 <div class="form-row">
-                    <label for="heroName">Имя героя</label>
+                    <label for="heroName">Имя героя <span class="req">*</span></label>
                     <input type="text" id="heroName" placeholder="Например, Тень">
                 </div>
                 <div class="form-row">
@@ -298,6 +303,10 @@
                 </div>
             </div>
             <div class="form-row">
+                <label for="userId">ID игрока (VK/Telegram) <span class="req">*</span></label>
+                <input type="text" id="userId" placeholder="Например: vk123456789 или @username">
+            </div>
+            <div class="form-row">
                 <label for="heroBio">Краткое описание / черты</label>
                 <input type="text" id="heroBio" placeholder="Например: любопытный, осторожный с чужаками">
             </div>
@@ -314,6 +323,7 @@
             <div class="hero-line"><span>Имя:</span> <b id="dName"></b></div>
             <div class="hero-line"><span>Раса:</span> <b id="dRace"></b></div>
             <div class="hero-line"><span>Класс:</span> <b id="dClass"></b></div>
+            <div class="hero-line"><span>ID:</span> <b id="dUserId"></b></div>
             <div class="hero-line"><span>Характеристики:</span> <b id="dStats"></b></div>
             <div class="hero-line"><span>Черты:</span> <b id="dBio"></b></div>
         </div>
@@ -380,7 +390,7 @@
     </div>
 
     <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby63PPUGiYW9xFUghZdlbKSC1aoFR2dPgAVie4enKBoM8iW4aIingQlLwKu42ScVT1r3A/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbxy1K5BtwEQfK4fTa_7C5urETxAgnDg7P8k9a_91TaimhgnCAAgJHoewMxGrX98nqNUIg/exec';
 
         const statsByClass = {
             "Варвар": "Сила 15, Ловкость 13, Интеллект 8, Мудрость 12, Харизма 10",
@@ -392,19 +402,33 @@
         };
 
         function registerHero() {
-            const name = document.getElementById('heroName').value.trim();
+            const nameInput = document.getElementById('heroName');
+            const userIdInput = document.getElementById('userId');
+            const name = nameInput.value.trim();
+            const userId = userIdInput.value.trim();
             const race = document.getElementById('heroRace').value;
             const cls = document.getElementById('heroClass').value;
             const bio = document.getElementById('heroBio').value.trim();
             const status = document.getElementById('statusMsg');
 
+            nameInput.classList.remove('invalid');
+            userIdInput.classList.remove('invalid');
+
             if (!name) {
+                nameInput.classList.add('invalid');
                 status.textContent = 'Введите имя героя.';
                 status.className = 'status-msg error';
                 return;
             }
 
-            const hero = { name, race, cls, bio };
+            if (!userId) {
+                userIdInput.classList.add('invalid');
+                status.textContent = 'Введите ваш ID (VK/Telegram). Это обязательно.';
+                status.className = 'status-msg error';
+                return;
+            }
+
+            const hero = { userId, name, race, cls, bio };
             localStorage.setItem('maokeHero', JSON.stringify(hero));
             displayHero(hero);
 
@@ -437,6 +461,7 @@
             document.getElementById('dName').textContent = hero.name;
             document.getElementById('dRace').textContent = hero.race;
             document.getElementById('dClass').textContent = hero.cls;
+            document.getElementById('dUserId').textContent = hero.userId;
             document.getElementById('dStats').textContent = statsByClass[hero.cls] || '—';
             document.getElementById('dBio').textContent = hero.bio || '—';
             document.getElementById('heroDisplay').style.display = 'block';
@@ -445,9 +470,12 @@
         function resetHero() {
             localStorage.removeItem('maokeHero');
             document.getElementById('heroName').value = '';
+            document.getElementById('userId').value = '';
             document.getElementById('heroBio').value = '';
             document.getElementById('heroDisplay').style.display = 'none';
             document.getElementById('statusMsg').textContent = '';
+            document.getElementById('heroName').classList.remove('invalid');
+            document.getElementById('userId').classList.remove('invalid');
         }
 
         window.onload = function() {
@@ -456,6 +484,7 @@
                 try {
                     const hero = JSON.parse(saved);
                     document.getElementById('heroName').value = hero.name || '';
+                    document.getElementById('userId').value = hero.userId || '';
                     document.getElementById('heroRace').value = hero.race || 'Фейри';
                     document.getElementById('heroClass').value = hero.cls || 'Варвар';
                     document.getElementById('heroBio').value = hero.bio || '';
