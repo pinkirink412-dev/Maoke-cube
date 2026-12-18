@@ -315,7 +315,8 @@
             </div>
             <div class="form-row">
                 <label for="userId">ID игрока (VK/Telegram) <span class="req">*</span></label>
-                <input type="text" id="userId" placeholder="Например: vk123456789 или @username">
+                <input type="text" id="userId" placeholder="Например: vk123456789, @username или https://vk.com/id123">
+                <small style="color:#b8a97a; font-size:0.8rem;">Только числовой ID, ссылка VK или @username Telegram.</small>
             </div>
             <div class="form-row">
                 <label for="heroBio">Краткое описание / черты</label>
@@ -410,6 +411,21 @@
             "Воин": "Сила 15, Ловкость 14, Интеллект 8, Мудрость 10, Харизма 12"
         };
 
+        // Проверка ID: только числа, vk-ссылка, или @username (Telegram)
+        function isValidId(id) {
+            const trimmed = id.trim();
+            if (!trimmed) return false;
+            // Числовой ID (например, 123456789)
+            if (/^\d{6,12}$/.test(trimmed)) return true;
+            // VK-ссылка
+            if (/^(https?:\/\/)?(vk\.com|vk\.ru)\/[a-zA-Z0-9_.-]+$/i.test(trimmed)) return true;
+            // @username Telegram (минимум 5 символов)
+            if (/^@[a-zA-Z][a-zA-Z0-9_]{4,}$/.test(trimmed)) return true;
+            // Формат vk123456789
+            if (/^vk\d{6,12}$/i.test(trimmed)) return true;
+            return false;
+        }
+
         function registerHero() {
             const nameInput = document.getElementById('heroName');
             const userIdInput = document.getElementById('userId');
@@ -433,6 +449,13 @@
             if (!userId) {
                 userIdInput.classList.add('invalid');
                 status.textContent = 'Введите ваш ID (VK/Telegram). Это обязательно.';
+                status.className = 'status-msg error';
+                return;
+            }
+
+            if (!isValidId(userId)) {
+                userIdInput.classList.add('invalid');
+                status.textContent = 'Неверный ID. Укажите числовой ID, ссылку VK или @username Telegram.';
                 status.className = 'status-msg error';
                 return;
             }
