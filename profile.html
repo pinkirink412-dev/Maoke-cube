@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -8,11 +8,8 @@
         * { box-sizing: border-box; margin: 0; padding: 0; }
         html, body { overflow-x: hidden; width: 100%; }
         body {
-            background: #2b2416;
-            color: #e8dfc8;
-            font-family: 'Georgia', 'Times New Roman', serif;
-            padding: 12px;
-            line-height: 1.5;
+            background: #2b2416; color: #e8dfc8; font-family: 'Georgia', 'Times New Roman', serif;
+            padding: 12px; line-height: 1.5;
             background-image:
                 radial-gradient(circle at 20% 10%, rgba(120, 150, 80, 0.25), transparent 40%),
                 radial-gradient(circle at 80% 90%, rgba(180, 150, 90, 0.2), transparent 45%);
@@ -41,63 +38,41 @@
         .subtitle { font-size: 0.9rem; color: #b8a97a; margin-top: 6px; }
         .divider { text-align: center; color: #8c7a4b; margin: 16px 0; font-size: 0.9rem; letter-spacing: 2px; }
 
-        .profile-card {
-            background: rgba(58, 48, 32, 0.85);
-            border: 1px solid #f0c060;
-            border-radius: 16px;
-            padding: 20px;
-            margin-bottom: 16px;
-            box-shadow: 0 0 20px rgba(240, 192, 96, 0.25);
+        .profile-card, .maoke-card {
+            background: rgba(58, 48, 32, 0.85); border: 1px solid #8c7a4b;
+            border-radius: 16px; padding: 16px; margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.45);
         }
-        .profile-card h2 { color: #f0c060; font-size: 1.2rem; margin-bottom: 12px; }
+        .profile-card { border-color: #f0c060; box-shadow: 0 0 20px rgba(240, 192, 96, 0.25); }
+        .profile-card h2, .maoke-card h2 { color: #f0c060; font-size: 1.15rem; margin-bottom: 10px; }
 
-        .profile-line {
-            display: flex;
-            justify-content: space-between;
-            padding: 6px 0;
-            border-bottom: 1px dashed #5a4e32;
-            font-size: 0.95rem;
-            gap: 10px;
+        .profile-line, .maoke-line {
+            display: flex; justify-content: space-between; padding: 4px 0;
+            border-bottom: 1px dashed #5a4e32; font-size: 0.95rem; gap: 10px;
         }
-        .profile-line:last-child { border-bottom: none; }
-        .profile-line span { color: #d8c89a; }
-        .profile-line b { color: #f5ebd6; text-align: right; }
+        .profile-line:last-child, .maoke-line:last-child { border-bottom: none; }
+        .profile-line span, .maoke-line span { color: #d8c89a; }
+        .profile-line b, .maoke-line b { color: #f5ebd6; text-align: right; }
+
+        .maoke-image {
+            width: 100%; max-height: 320px; object-fit: cover;
+            border-radius: 12px; border: 2px solid #8c7a4b;
+            margin-bottom: 12px; display: block; background: #1e1a10;
+        }
 
         .btn-primary, .btn-secondary {
-            display: inline-block;
-            width: 100%;
-            padding: 12px;
-            border-radius: 10px;
-            border: none;
-            cursor: pointer;
-            font-size: 1rem;
-            font-weight: bold;
-            transition: all 0.2s;
-            margin-top: 10px;
-            text-align: center;
-            text-decoration: none;
+            display: inline-block; width: 100%; padding: 12px; border-radius: 10px;
+            border: none; cursor: pointer; font-size: 1rem; font-weight: bold;
+            transition: all 0.2s; margin-top: 10px; text-align: center; text-decoration: none;
         }
-        .btn-primary {
-            background: linear-gradient(180deg, #7f9d5c, #5d7a3f);
-            color: #f5ebd6;
-            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
-        }
+        .btn-primary { background: linear-gradient(180deg, #7f9d5c, #5d7a3f); color: #f5ebd6; }
         .btn-primary:hover { background: linear-gradient(180deg, #8fae68, #6f8f4f); }
-        .btn-primary:active { transform: scale(0.98); }
-
-        .btn-secondary {
-            background: #3a3020;
-            color: #e8dfc8;
-            border: 1px solid #8c7a4b;
-        }
+        .btn-secondary { background: #3a3020; color: #e8dfc8; border: 1px solid #8c7a4b; }
         .btn-secondary:hover { background: #4a3e28; }
 
         .empty-profile {
-            text-align: center;
-            color: #d97a6a;
-            padding: 20px;
-            border: 1px solid #d97a6a;
-            border-radius: 16px;
+            text-align: center; color: #d97a6a; padding: 20px;
+            border: 1px solid #d97a6a; border-radius: 16px;
             background: rgba(58, 48, 32, 0.85);
         }
 
@@ -117,18 +92,20 @@
         <div class="header">
             <div class="emoji">🐉</div>
             <h1>Mao'ke ✦︎ Личный кабинет героя</h1>
-            <div class="subtitle">Здесь хранятся данные вашего героя.</div>
+            <div class="subtitle">Здесь хранятся данные вашего героя и его Mao'ke.</div>
         </div>
 
         <div class="divider">━━━━━━━━━━━━━━━━━━━━</div>
 
-        <div id="profileContent"></div>
+        <div id="profileContent">Загрузка...</div>
 
         <div class="footer">Коротко: Воин и Плут — проще всего; Варвар и Следопыт — бой и природа; Бард и Волшебник — магия и разговоры.</div>
         <div class="tags">#Maoke #Maoke_INFO #Mao_ke_классы</div>
     </div>
 
     <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwzYXlPqrbs6Jza8wBN1Ydnydv_RoPDrBGTtwfgsJzYvnG5_ykPIE6yTwCB50AozD0KQw/exec';
+
         const statsByClass = {
             "Варвар": "Сила 15, Ловкость 13, Интеллект 8, Мудрость 12, Харизма 10",
             "Бард": "Сила 8, Ловкость 12, Интеллект 13, Мудрость 10, Харизма 15",
@@ -153,25 +130,65 @@
                 return;
             }
 
-            try {
-                const hero = JSON.parse(saved);
-                const stats = statsByClass[hero.cls] || '—';
+            const hero = JSON.parse(saved);
+            const stats = statsByClass[hero.cls] || '—';
 
-                container.innerHTML = `
-                    <div class="profile-card">
-                        <h2>🎭 Данные героя</h2>
-                        <div class="profile-line"><span>Имя:</span><b>${hero.name}</b></div>
-                        <div class="profile-line"><span>Раса:</span><b>${hero.race}</b></div>
-                        <div class="profile-line"><span>Класс:</span><b>${hero.cls}</b></div>
-                        <div class="profile-line"><span>ID игрока:</span><b>${hero.userId}</b></div>
-                        <div class="profile-line"><span>Характеристики:</span><b>${stats}</b></div>
-                        <div class="profile-line"><span>Черты:</span><b>${hero.bio || '—'}</b></div>
-                        <a class="btn-secondary" href="classes.html">Изменить героя</a>
-                    </div>
-                `;
-            } catch (e) {
-                container.innerHTML = `<div class="empty-profile">Ошибка чтения данных героя.</div>`;
-            }
+            container.innerHTML = `
+                <div class="profile-card">
+                    <h2>🎭 Данные героя</h2>
+                    <div class="profile-line"><span>Имя:</span><b>${hero.name}</b></div>
+                    <div class="profile-line"><span>Раса:</span><b>${hero.race}</b></div>
+                    <div class="profile-line"><span>Класс:</span><b>${hero.cls}</b></div>
+                    <div class="profile-line"><span>ID игрока:</span><b>${hero.userId}</b></div>
+                    <div class="profile-line"><span>Характеристики:</span><b>${stats}</b></div>
+                    <div class="profile-line"><span>Черты:</span><b>${hero.bio || '—'}</b></div>
+                    <a class="btn-secondary" href="classes.html">Изменить героя</a>
+                </div>
+                <div id="maokeBlock">Загрузка Mao'ke...</div>
+            `;
+
+            fetch(`${SCRIPT_URL}?owner=${encodeURIComponent(hero.userId)}`)
+                .then(res => res.json())
+                .then(data => {
+                    const block = document.getElementById('maokeBlock');
+                    if (!data || data.result !== 'success' || !data.data || data.data.length === 0) {
+                        block.innerHTML = `
+                            <div class="maoke-card">
+                                <h2>🐉 Mao'ke</h2>
+                                <p>Для вашего ID в таблице не найден Mao'ke.</p>
+                            </div>
+                        `;
+                        return;
+                    }
+
+                    block.innerHTML = data.data.map(m => {
+                        const maokeId = (m["ID Mao'ke"] || '').toString().trim();
+                        const imgPath = maokeId ? `img/${maokeId}.jpg` : '';
+
+                        return `
+                            <div class="maoke-card">
+                                <h2>🐉 ${m['Кличка'] || maokeId}</h2>
+                                ${imgPath ? `<img class="maoke-image" src="${imgPath}" alt="Mao'ke" onerror="this.onerror=null; this.src='img/${maokeId}.png'; this.onerror=function(){this.style.display='none';}">` : ''}
+                                <div class="maoke-line"><span>ID Mao'ke:</span><b>${maokeId || '—'}</b></div>
+                                <div class="maoke-line"><span>Пол:</span><b>${m['Пол'] || '—'}</b></div>
+                                <div class="maoke-line"><span>Союз:</span><b>${m['Союз'] || '—'}</b></div>
+                                <div class="maoke-line"><span>Рост:</span><b>${m['Рост'] || '—'}</b></div>
+                                <div class="maoke-line"><span>Соулмейт:</span><b>${m['Соулмейт'] || '—'}</b></div>
+                                <div class="maoke-line"><span>Редкость:</span><b>${m['Редкость'] || '—'}</b></div>
+                                <div class="maoke-line"><span>Черты:</span><b>${m['Черты'] || '—'}</b></div>
+                            </div>
+                        `;
+                    }).join('');
+                })
+                .catch(err => {
+                    document.getElementById('maokeBlock').innerHTML = `
+                        <div class="maoke-card">
+                            <h2>🐉 Mao'ke</h2>
+                            <p>Ошибка загрузки данных Mao'ke.</p>
+                        </div>
+                    `;
+                    console.error(err);
+                });
         };
     </script>
 </body>
