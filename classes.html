@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Mao'ke ✦ Классы</title>
+    <title>Mao'ke ✦ Классы и герой</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
 
@@ -128,8 +128,123 @@
         .footer { text-align: center; font-size: 0.8rem; color: #b8a97a; margin-top: 20px; }
         .tags { text-align: center; color: #8c7a4b; font-size: 0.85rem; margin-top: 10px; }
 
+        /* --- Форма регистрации героя --- */
+        .hero-form {
+            background: rgba(58, 48, 32, 0.85);
+            border: 1px solid #8c7a4b;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+        }
+
+        .hero-form h2 {
+            color: #f0c060;
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+            text-shadow: 0 1px 4px rgba(0,0,0,0.6);
+        }
+
+        .form-row {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            margin-bottom: 10px;
+        }
+
+        .form-row label {
+            font-size: 0.9rem;
+            color: #d8c89a;
+        }
+
+        .form-row input,
+        .form-row select {
+            padding: 8px 10px;
+            border-radius: 8px;
+            border: 1px solid #8c7a4b;
+            background: #2b2416;
+            color: #f5ebd6;
+            font-size: 1rem;
+            font-family: inherit;
+        }
+
+        .form-row input:focus,
+        .form-row select:focus {
+            outline: none;
+            border-color: #f0c060;
+            box-shadow: 0 0 8px rgba(240, 192, 96, 0.4);
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .form-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .btn-primary,
+        .btn-secondary {
+            flex: 1;
+            padding: 12px;
+            border-radius: 10px;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.2s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(180deg, #7f9d5c, #5d7a3f);
+            color: #f5ebd6;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+
+        .btn-primary:hover { background: linear-gradient(180deg, #8fae68, #6f8f4f); }
+        .btn-primary:active { transform: scale(0.98); }
+
+        .btn-secondary {
+            background: #3a3020;
+            color: #e8dfc8;
+            border: 1px solid #8c7a4b;
+        }
+
+        .btn-secondary:hover { background: #4a3e28; }
+
+        .hero-display {
+            display: none;
+            background: rgba(58, 48, 32, 0.85);
+            border: 1px solid #f0c060;
+            border-radius: 16px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 0 20px rgba(240, 192, 96, 0.25);
+        }
+
+        .hero-display h2 {
+            color: #f0c060;
+            font-size: 1.15rem;
+            margin-bottom: 8px;
+        }
+
+        .hero-display .hero-line {
+            font-size: 0.95rem;
+            padding: 2px 0;
+            color: #f5ebd6;
+        }
+
+        .hero-display .hero-line span {
+            color: #d8c89a;
+        }
+
         @media (min-width: 600px) {
             .stats { grid-template-columns: repeat(5, 1fr); }
+            .form-grid { grid-template-columns: 1fr 1fr 1fr; }
         }
     </style>
 </head>
@@ -143,12 +258,64 @@
 
         <div class="header">
             <div class="emoji">🐉</div>
-            <h1>Mao'ke ✦︎ Классы и характеристики</h1>
-            <div class="subtitle">Выберите путь для своего героя. Расы (Фейри, Фирболги, Эльфы, Люди) могут выбрать любой класс.</div>
+            <h1>Mao'ke ✦︎ Классы и герой</h1>
+            <div class="subtitle">Выберите путь для своего героя и зарегистрируйте его.</div>
         </div>
 
         <div class="divider">━━━━━━━━━━━━━━━━━━━━</div>
 
+        <!-- Форма регистрации -->
+        <div class="hero-form">
+            <h2>📜 Регистрация героя</h2>
+            <div class="form-grid">
+                <div class="form-row">
+                    <label for="heroName">Имя героя</label>
+                    <input type="text" id="heroName" placeholder="Например, Тень">
+                </div>
+                <div class="form-row">
+                    <label for="heroRace">Раса</label>
+                    <select id="heroRace">
+                        <option value="Фейри">Фейри</option>
+                        <option value="Фирболг">Фирболг</option>
+                        <option value="Эльф">Эльф</option>
+                        <option value="Человек">Человек</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <label for="heroClass">Класс</label>
+                    <select id="heroClass">
+                        <option value="Варвар">Варвар</option>
+                        <option value="Бард">Бард</option>
+                        <option value="Следопыт">Следопыт</option>
+                        <option value="Плут">Плут</option>
+                        <option value="Волшебник">Волшебник</option>
+                        <option value="Воин">Воин</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-row">
+                <label for="heroBio">Краткое описание / черты</label>
+                <input type="text" id="heroBio" placeholder="Например: любопытный, осторожный с чужаками">
+            </div>
+            <div class="form-actions">
+                <button class="btn-primary" onclick="registerHero()">Зарегистрировать</button>
+                <button class="btn-secondary" onclick="resetHero()">Сбросить</button>
+            </div>
+        </div>
+
+        <!-- Карточка героя (появляется после регистрации) -->
+        <div class="hero-display" id="heroDisplay">
+            <h2>🎭 Ваш герой</h2>
+            <div class="hero-line"><span>Имя:</span> <b id="dName"></b></div>
+            <div class="hero-line"><span>Раса:</span> <b id="dRace"></b></div>
+            <div class="hero-line"><span>Класс:</span> <b id="dClass"></b></div>
+            <div class="hero-line"><span>Характеристики:</span> <b id="dStats"></b></div>
+            <div class="hero-line"><span>Черты:</span> <b id="dBio"></b></div>
+        </div>
+
+        <div class="divider">━━━━━━━━━━━━━━━━━━━━</div>
+
+        <!-- Карточки классов -->
         <div class="class-card">
             <div class="class-title">🪓 Варвар</div>
             <div class="class-row"><span class="label">Стиль</span><span class="value">Ближний бой, много хитов</span></div>
@@ -206,5 +373,63 @@
         <div class="footer">Коротко: Воин и Плут — проще всего; Варвар и Следопыт — бой и природа; Бард и Волшебник — магия и разговоры.</div>
         <div class="tags">#Maoke #Maoke_INFO #Mao_ke_классы</div>
     </div>
+
+    <script>
+        const statsByClass = {
+            "Варвар": "Сила 15, Ловкость 13, Интеллект 8, Мудрость 12, Харизма 10",
+            "Бард": "Сила 8, Ловкость 12, Интеллект 13, Мудрость 10, Харизма 15",
+            "Следопыт": "Сила 10, Ловкость 15, Интеллект 8, Мудрость 14, Харизма 12",
+            "Плут": "Сила 8, Ловкость 15, Интеллект 13, Мудрость 12, Харизма 10",
+            "Волшебник": "Сила 8, Ловкость 12, Интеллект 15, Мудрость 14, Харизма 10",
+            "Воин": "Сила 15, Ловкость 14, Интеллект 8, Мудрость 10, Харизма 12"
+        };
+
+        function registerHero() {
+            const name = document.getElementById('heroName').value.trim();
+            const race = document.getElementById('heroRace').value;
+            const cls = document.getElementById('heroClass').value;
+            const bio = document.getElementById('heroBio').value.trim();
+
+            if (!name) {
+                alert('Введите имя героя.');
+                return;
+            }
+
+            const hero = { name, race, cls, bio };
+            localStorage.setItem('maokeHero', JSON.stringify(hero));
+            displayHero(hero);
+        }
+
+        function displayHero(hero) {
+            document.getElementById('dName').textContent = hero.name;
+            document.getElementById('dRace').textContent = hero.race;
+            document.getElementById('dClass').textContent = hero.cls;
+            document.getElementById('dStats').textContent = statsByClass[hero.cls] || '—';
+            document.getElementById('dBio').textContent = hero.bio || '—';
+            document.getElementById('heroDisplay').style.display = 'block';
+        }
+
+        function resetHero() {
+            localStorage.removeItem('maokeHero');
+            document.getElementById('heroName').value = '';
+            document.getElementById('heroBio').value = '';
+            document.getElementById('heroDisplay').style.display = 'none';
+        }
+
+        // Загрузка сохранённого героя при открытии страницы
+        window.onload = function() {
+            const saved = localStorage.getItem('maokeHero');
+            if (saved) {
+                try {
+                    const hero = JSON.parse(saved);
+                    document.getElementById('heroName').value = hero.name || '';
+                    document.getElementById('heroRace').value = hero.race || 'Фейри';
+                    document.getElementById('heroClass').value = hero.cls || 'Варвар';
+                    document.getElementById('heroBio').value = hero.bio || '';
+                    displayHero(hero);
+                } catch (e) {}
+            }
+        };
+    </script>
 </body>
 </html>
