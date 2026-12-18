@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="ru">
 <head>
     <meta charset="UTF-8">
@@ -55,7 +55,7 @@
         .profile-line b, .maoke-line b { color: #f5ebd6; text-align: right; }
 
         .maoke-image {
-            width: 100%; max-height: 320px; object-fit: cover;
+            width: 100%; max-height: 360px; object-fit: cover;
             border-radius: 12px; border: 2px solid #8c7a4b;
             margin-bottom: 12px; display: block; background: #1e1a10;
         }
@@ -104,7 +104,7 @@
     </div>
 
     <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyreYWH8SLEQ6lO0RmAGxH-q4GXL-R5mNswkgPEKPK8DETT1V0ga1zQVvPJnQRP_Iw5xg/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwzYXlPqrbs6Jza8wBN1Ydnydv_RoPDrBGTtwfgsJzYvnG5_ykPIE6yTwCB50AozD0KQw/exec';
 
         const statsByClass = {
             "Варвар": "Сила 15, Ловкость 13, Интеллект 8, Мудрость 12, Харизма 10",
@@ -114,6 +114,27 @@
             "Волшебник": "Сила 8, Ловкость 12, Интеллект 15, Мудрость 14, Харизма 10",
             "Воин": "Сила 15, Ловкость 14, Интеллект 8, Мудрость 10, Харизма 12"
         };
+
+        function setupImages() {
+            document.querySelectorAll('.maoke-image').forEach(img => {
+                const id = img.dataset.id;
+                if (!id) return;
+                const paths = [
+                    `${id}.jpg`, `${id}.png`, `${id}.webp`,
+                    `img/${id}.jpg`, `img/${id}.png`, `img/${id}.webp`
+                ];
+                let i = 0;
+                img.onerror = function() {
+                    i++;
+                    if (i < paths.length) {
+                        img.src = paths[i];
+                    } else {
+                        img.style.display = 'none';
+                    }
+                };
+                img.src = paths[0];
+            });
+        }
 
         window.onload = function() {
             const saved = localStorage.getItem('maokeHero');
@@ -163,12 +184,10 @@
 
                     block.innerHTML = data.data.map(m => {
                         const maokeId = (m["ID Mao'ke"] || '').toString().trim();
-                        const imgPath = maokeId ? `img/${maokeId}.jpg` : '';
-
                         return `
                             <div class="maoke-card">
                                 <h2>🐉 ${m['Кличка'] || maokeId}</h2>
-                                ${imgPath ? `<img class="maoke-image" src="${imgPath}" alt="Mao'ke" onerror="this.onerror=null; this.src='img/${maokeId}.png'; this.onerror=function(){this.style.display='none';}">` : ''}
+                                ${maokeId ? `<img class="maoke-image" data-id="${maokeId}" alt="Mao'ke">` : ''}
                                 <div class="maoke-line"><span>ID Mao'ke:</span><b>${maokeId || '—'}</b></div>
                                 <div class="maoke-line"><span>Пол:</span><b>${m['Пол'] || '—'}</b></div>
                                 <div class="maoke-line"><span>Союз:</span><b>${m['Союз'] || '—'}</b></div>
@@ -179,6 +198,8 @@
                             </div>
                         `;
                     }).join('');
+
+                    setupImages();
                 })
                 .catch(err => {
                     document.getElementById('maokeBlock').innerHTML = `
