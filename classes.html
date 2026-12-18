@@ -128,7 +128,7 @@
         .footer { text-align: center; font-size: 0.8rem; color: #b8a97a; margin-top: 20px; }
         .tags { text-align: center; color: #8c7a4b; font-size: 0.85rem; margin-top: 10px; }
 
-        /* --- Форма регистрации героя --- */
+        /* --- Форма регистрации --- */
         .hero-form {
             background: rgba(58, 48, 32, 0.85);
             border: 1px solid #8c7a4b;
@@ -152,10 +152,7 @@
             margin-bottom: 10px;
         }
 
-        .form-row label {
-            font-size: 0.9rem;
-            color: #d8c89a;
-        }
+        .form-row label { font-size: 0.9rem; color: #d8c89a; }
 
         .form-row input,
         .form-row select {
@@ -238,9 +235,16 @@
             color: #f5ebd6;
         }
 
-        .hero-display .hero-line span {
-            color: #d8c89a;
+        .hero-display .hero-line span { color: #d8c89a; }
+
+        .status-msg {
+            margin-top: 8px;
+            font-size: 0.9rem;
+            color: #a8d08d;
+            text-align: center;
         }
+
+        .status-msg.error { color: #d97a6a; }
 
         @media (min-width: 600px) {
             .stats { grid-template-columns: repeat(5, 1fr); }
@@ -301,9 +305,10 @@
                 <button class="btn-primary" onclick="registerHero()">Зарегистрировать</button>
                 <button class="btn-secondary" onclick="resetHero()">Сбросить</button>
             </div>
+            <div class="status-msg" id="statusMsg"></div>
         </div>
 
-        <!-- Карточка героя (появляется после регистрации) -->
+        <!-- Карточка героя -->
         <div class="hero-display" id="heroDisplay">
             <h2>🎭 Ваш герой</h2>
             <div class="hero-line"><span>Имя:</span> <b id="dName"></b></div>
@@ -375,6 +380,8 @@
     </div>
 
     <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycby63PPUGiYW9xFUghZdlbKSC1aoFR2dPgAVie4enKBoM8iW4aIingQlLwKu42ScVT1r3A/exec';
+
         const statsByClass = {
             "Варвар": "Сила 15, Ловкость 13, Интеллект 8, Мудрость 12, Харизма 10",
             "Бард": "Сила 8, Ловкость 12, Интеллект 13, Мудрость 10, Харизма 15",
@@ -389,15 +396,41 @@
             const race = document.getElementById('heroRace').value;
             const cls = document.getElementById('heroClass').value;
             const bio = document.getElementById('heroBio').value.trim();
+            const status = document.getElementById('statusMsg');
 
             if (!name) {
-                alert('Введите имя героя.');
+                status.textContent = 'Введите имя героя.';
+                status.className = 'status-msg error';
                 return;
             }
 
             const hero = { name, race, cls, bio };
             localStorage.setItem('maokeHero', JSON.stringify(hero));
             displayHero(hero);
+
+            status.textContent = 'Отправка данных...';
+            status.className = 'status-msg';
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify(hero),
+                headers: { 'Content-Type': 'text/plain' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result === 'success') {
+                    status.textContent = '✅ Герой успешно зарегистрирован и отправлен в таблицу!';
+                    status.className = 'status-msg';
+                } else {
+                    status.textContent = '⚠️ Ошибка: ' + (data.message || 'неизвестная');
+                    status.className = 'status-msg error';
+                }
+            })
+            .catch(error => {
+                status.textContent = '❌ Ошибка отправки. Проверьте интернет и URL.';
+                status.className = 'status-msg error';
+                console.error(error);
+            });
         }
 
         function displayHero(hero) {
@@ -414,9 +447,9 @@
             document.getElementById('heroName').value = '';
             document.getElementById('heroBio').value = '';
             document.getElementById('heroDisplay').style.display = 'none';
+            document.getElementById('statusMsg').textContent = '';
         }
 
-        // Загрузка сохранённого героя при открытии страницы
         window.onload = function() {
             const saved = localStorage.getItem('maokeHero');
             if (saved) {
