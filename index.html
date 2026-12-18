@@ -42,6 +42,17 @@
         .emoji { font-size: clamp(1.8rem, 6vw, 2.4rem); text-align: center; margin-bottom: 4px; line-height: 1; text-shadow: 0 0 12px #6f8f4f; }
         h1 { color: #d8c89a; font-size: clamp(1.2rem, 4vw, 1.8rem); text-align: center; margin-bottom: 16px; line-height: 1.3; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
 
+        .lock-message {
+            text-align: center;
+            color: #d97a6a;
+            padding: 20px;
+            border: 1px solid #d97a6a;
+            border-radius: 16px;
+            background: rgba(58, 48, 32, 0.85);
+            margin-bottom: 16px;
+        }
+        .lock-message p { margin-bottom: 10px; }
+
         .inputs { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
         .input-row {
             display: flex; justify-content: space-between; align-items: center;
@@ -99,6 +110,15 @@
             border-radius: 12px; padding: 8px 12px; text-align: center;
         }
 
+        .btn-primary {
+            display: inline-block; width: 100%; padding: 12px; border-radius: 10px;
+            border: none; cursor: pointer; font-size: 1rem; font-weight: bold;
+            transition: all 0.2s; text-align: center; text-decoration: none;
+            background: linear-gradient(180deg, #7f9d5c, #5d7a3f); color: #f5ebd6;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.4);
+        }
+        .btn-primary:hover { background: linear-gradient(180deg, #8fae68, #6f8f4f); }
+
         @media (min-width: 600px) { .inputs { flex-direction: row; } .input-row { flex: 1 1 0; } }
     </style>
 </head>
@@ -114,28 +134,50 @@
         <div class="emoji">🐉</div>
         <h1>Mao'ke ✦ Проверка Обращения с животными</h1>
 
-        <div class="inputs">
-            <div class="input-row"><label>Модификатор</label><input type="number" id="mod" value="4" min="-10" max="20"></div>
-            <div class="input-row"><label>Бонус за работы</label><input type="number" id="bonus" value="0" min="0" max="10"></div>
-            <div class="input-row"><label>DC (сложность)</label><input type="number" id="dc" value="18" min="10" max="30"></div>
+        <!-- Блок, который виден только если герой НЕ зарегистрирован -->
+        <div id="lockedBlock" class="lock-message" style="display:none;">
+            <p>🔒 Кубик доступен только зарегистрированным героям.</p>
+            <p>Сначала зарегистрируйте героя в разделе <b>«Классы»</b> и зайдите в личный кабинет.</p>
+            <a class="btn-primary" href="classes.html">Перейти к регистрации</a>
         </div>
 
-        <div class="cube" id="cube">?</div>
-        <button onclick="roll()">Бросить d20</button>
+        <!-- Блок с кубиком (виден только после регистрации) -->
+        <div id="cubeBlock" style="display:none;">
+            <div class="inputs">
+                <div class="input-row"><label>Модификатор</label><input type="number" id="mod" value="4" min="-10" max="20"></div>
+                <div class="input-row"><label>Бонус за работы</label><input type="number" id="bonus" value="0" min="0" max="10"></div>
+                <div class="input-row"><label>DC (сложность)</label><input type="number" id="dc" value="18" min="10" max="30"></div>
+            </div>
 
-        <div class="result" id="result">Нажмите кнопку, чтобы бросить кубик</div>
+            <div class="cube" id="cube">?</div>
+            <button onclick="roll()">Бросить d20</button>
 
-        <table>
-            <thead><tr><th>d20</th><th>Модификатор</th><th>Бонус</th><th>Итог</th></tr></thead>
-            <tbody id="tableBody"><tr><td colspan="4">—</td></tr></tbody>
-        </table>
+            <div class="result" id="result">Нажмите кнопку, чтобы бросить кубик</div>
 
-        <div class="history-title">Последние 5 бросков</div>
-        <div class="history" id="history">—</div>
+            <table>
+                <thead><tr><th>d20</th><th>Модификатор</th><th>Бонус</th><th>Итог</th></tr></thead>
+                <tbody id="tableBody"><tr><td colspan="4">—</td></tr></tbody>
+            </table>
+
+            <div class="history-title">Последние 5 бросков</div>
+            <div class="history" id="history">—</div>
+        </div>
     </div>
 
     <script>
         let history = [];
+
+        window.onload = function() {
+            const saved = localStorage.getItem('maokeHero');
+            if (!saved) {
+                document.getElementById('lockedBlock').style.display = 'block';
+                document.getElementById('cubeBlock').style.display = 'none';
+            } else {
+                document.getElementById('lockedBlock').style.display = 'none';
+                document.getElementById('cubeBlock').style.display = 'block';
+            }
+        };
+
         function roll() {
             const mod = parseInt(document.getElementById('mod').value) || 0;
             const bonus = parseInt(document.getElementById('bonus').value) || 0;
