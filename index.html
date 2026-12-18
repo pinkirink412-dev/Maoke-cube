@@ -43,13 +43,9 @@
         h1 { color: #d8c89a; font-size: clamp(1.2rem, 4vw, 1.8rem); text-align: center; margin-bottom: 16px; line-height: 1.3; text-shadow: 0 2px 6px rgba(0,0,0,0.6); }
 
         .lock-message {
-            text-align: center;
-            color: #d97a6a;
-            padding: 20px;
-            border: 1px solid #d97a6a;
-            border-radius: 16px;
-            background: rgba(58, 48, 32, 0.85);
-            margin-bottom: 16px;
+            text-align: center; color: #d97a6a; padding: 20px;
+            border: 1px solid #d97a6a; border-radius: 16px;
+            background: rgba(58, 48, 32, 0.85); margin-bottom: 16px;
         }
         .lock-message p { margin-bottom: 10px; }
 
@@ -134,14 +130,12 @@
         <div class="emoji">🐉</div>
         <h1>Mao'ke ✦ Проверка Обращения с животными</h1>
 
-        <!-- Блок, который виден только если герой НЕ зарегистрирован -->
         <div id="lockedBlock" class="lock-message" style="display:none;">
             <p>🔒 Кубик доступен только зарегистрированным героям.</p>
             <p>Сначала зарегистрируйте героя в разделе <b>«Классы»</b> и зайдите в личный кабинет.</p>
             <a class="btn-primary" href="classes.html">Перейти к регистрации</a>
         </div>
 
-        <!-- Блок с кубиком (виден только после регистрации) -->
         <div id="cubeBlock" style="display:none;">
             <div class="inputs">
                 <div class="input-row"><label>Модификатор</label><input type="number" id="mod" value="4" min="-10" max="20"></div>
@@ -165,6 +159,7 @@
     </div>
 
     <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwzYXlPqrbs6Jza8wBN1Ydnydv_RoPDrBGTtwfgsJzYvnG5_ykPIE6yTwCB50AozD0KQw/exec';
         let history = [];
 
         window.onload = function() {
@@ -179,28 +174,65 @@
         };
 
         function roll() {
+            const savedHero = localStorage.getItem('maokeHero');
+            if (!savedHero) return;
+            const hero = JSON.parse(savedHero);
+
             const mod = parseInt(document.getElementById('mod').value) || 0;
             const bonus = parseInt(document.getElementById('bonus').value) || 0;
             const dc = parseInt(document.getElementById('dc').value) || 18;
             const d20 = Math.floor(Math.random() * 20) + 1;
             const total = d20 + mod + bonus;
+
             let resultText = '', resultClass = '';
             if (d20 === 20) { resultText = '🌟 КРИТИЧЕСКИЙ УСПЕХ! +50 ОР бонусом!'; resultClass = 'crit'; }
             else if (d20 === 1) { resultText = '💀 КРИТИЧЕСКИЙ ПРОВАЛ! Потеря 100 ОР + Mao\'ke убегает!'; resultClass = 'fumble'; }
             else if (total >= dc) { resultText = '✅ УСПЕХ! Уровень повышен.'; resultClass = 'success'; }
             else { resultText = '❌ ПРОВАЛ. Помеха на следующую проверку.'; resultClass = 'fail'; }
+
             const cube = document.getElementById('cube');
             cube.style.transform = 'rotate(360deg)';
             setTimeout(() => cube.style.transform = 'rotate(0deg)', 300);
             cube.textContent = d20;
+
             const resultDiv = document.getElementById('result');
             resultDiv.textContent = resultText;
             resultDiv.className = 'result ' + resultClass;
+
             const tbody = document.getElementById('tableBody');
             tbody.innerHTML = `<tr><td style="font-size:1.2em;color:#f0c060;font-weight:bold;">${d20}</td><td>${mod >= 0 ? '+' : ''}${mod}</td><td>+${bonus}</td><td style="font-weight:bold;color:${resultClass === 'success' || resultClass === 'crit' ? '#a8d08d' : '#d97a6a'};">${total}</td></tr>`;
+
             history.unshift(`${d20} (итог ${total})`);
             if (history.length > 5) history.pop();
             document.getElementById('history').textContent = history.join(' • ');
+
+            const rollData = {
+                type: 'roll',
+                userId: hero.userId,
+                name: hero.name,
+                cls: hero.cls,
+                d20: d20,
+                mod: mod,
+                bonus: bonus,
+                dc: dc,
+                total: total,
+                resultText: resultText
+            };
+
+            fetch(SCRIPT_URL, {
+                method: 'POST',
+                body: JSON.stringify(rollData),
+                headers: { 'Content-Type': 'text/plain' }
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.result !== 'success') {
+                    console.error('Ошибка отправки броска:', data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Ошибка отправки броска:', error);
+            });
         }
     </script>
 </body>
