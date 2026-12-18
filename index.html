@@ -6,38 +6,202 @@
     <title>Mao'ke — Кубик</title>
     <style>
         * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { background: #1a2a1a; color: #c8e6c9; font-family: 'Georgia', serif; padding: 16px; min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; }
+
+        body {
+            background: radial-gradient(circle at top, #243824 0%, #1a2a1a 70%);
+            color: #c8e6c9;
+            font-family: 'Georgia', serif;
+            padding: 16px;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
         .container { width: 100%; max-width: 720px; }
-        .maoke-menu { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; background: #2e4a2e; border: 1px solid #4caf50; border-radius: 12px; padding: 8px; margin-bottom: 16px; }
-        .maoke-menu a { color: #c8e6c9; text-decoration: none; padding: 8px 14px; border-radius: 8px; background: #1a2a1a; border: 1px solid #4caf50; font-size: 0.95rem; transition: background 0.2s; }
-        .maoke-menu a:hover { background: #4caf50; color: #fff; }
-        .emoji { font-size: clamp(1.8rem, 6vw, 2.4rem); text-align: center; margin-bottom: 4px; line-height: 1; }
-        h1 { color: #a5d6a7; font-size: clamp(1.2rem, 4vw, 1.8rem); text-align: center; margin-bottom: 16px; line-height: 1.3; word-wrap: break-word; }
-        .inputs { display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
-        .input-row { display: flex; justify-content: space-between; align-items: center; background: #2e4a2e; padding: 10px 12px; border-radius: 12px; border: 1px solid #4caf50; gap: 10px; width: 100%; }
-        .input-row label { font-size: clamp(0.9rem, 2.5vw, 1rem); color: #a5d6a7; white-space: nowrap; }
-        .input-row input { width: 80px; flex-shrink: 0; padding: 8px; font-size: 1rem; border-radius: 8px; border: 2px solid #a5d6a7; background: #1a2a1a; color: #fff; text-align: center; }
-        button { background: #4caf50; color: #fff; border: none; padding: 16px; font-size: clamp(1rem, 3vw, 1.2rem); border-radius: 12px; cursor: pointer; width: 100%; font-weight: bold; margin-bottom: 12px; transition: background 0.2s, transform 0.1s; }
-        button:hover { background: #66bb6a; }
+
+        .maoke-menu {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            justify-content: center;
+            background: rgba(46, 74, 46, 0.85);
+            border: 1px solid #4caf50;
+            border-radius: 16px;
+            padding: 8px;
+            margin-bottom: 18px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.4);
+        }
+
+        .maoke-menu a {
+            color: #c8e6c9;
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: 10px;
+            background: #1a2a1a;
+            border: 1px solid #4caf50;
+            font-size: 0.95rem;
+            transition: all 0.2s;
+        }
+
+        .maoke-menu a:hover,
+        .maoke-menu a.active {
+            background: #4caf50;
+            color: #fff;
+            box-shadow: 0 0 12px #4caf50;
+        }
+
+        .emoji {
+            font-size: clamp(1.8rem, 6vw, 2.4rem);
+            text-align: center;
+            margin-bottom: 4px;
+            line-height: 1;
+            text-shadow: 0 0 12px #4caf50;
+        }
+
+        h1 {
+            color: #a5d6a7;
+            font-size: clamp(1.2rem, 4vw, 1.8rem);
+            text-align: center;
+            margin-bottom: 16px;
+            line-height: 1.3;
+            text-shadow: 0 2px 6px rgba(0,0,0,0.5);
+        }
+
+        .inputs {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 16px;
+        }
+
+        .input-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #2e4a2e;
+            padding: 10px 14px;
+            border-radius: 12px;
+            border: 1px solid #4caf50;
+            box-shadow: inset 0 0 8px rgba(76,175,80,0.15);
+        }
+
+        .input-row label {
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+            color: #a5d6a7;
+            white-space: nowrap;
+        }
+
+        .input-row input {
+            width: 80px;
+            flex-shrink: 0;
+            padding: 8px;
+            font-size: 1rem;
+            border-radius: 8px;
+            border: 2px solid #a5d6a7;
+            background: #1a2a1a;
+            color: #fff;
+            text-align: center;
+        }
+
+        button {
+            background: linear-gradient(180deg, #66bb6a, #4caf50);
+            color: #fff;
+            border: none;
+            padding: 16px;
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            border-radius: 12px;
+            cursor: pointer;
+            width: 100%;
+            font-weight: bold;
+            margin-bottom: 12px;
+            box-shadow: 0 4px 12px rgba(76,175,80,0.4);
+            transition: all 0.2s;
+        }
+
+        button:hover { background: linear-gradient(180deg, #81c784, #66bb6a); }
         button:active { transform: scale(0.98); }
-        .cube { width: clamp(80px, 20vw, 120px); height: clamp(80px, 20vw, 120px); background: #2e4a2e; border: 3px solid #a5d6a7; border-radius: 20px; margin: 0 auto 12px; display: flex; align-items: center; justify-content: center; font-size: clamp(2rem, 6vw, 3rem); color: #fff; box-shadow: 0 0 20px #4caf50; transition: transform 0.3s; }
-        .result { font-size: clamp(0.95rem, 2.5vw, 1.1rem); color: #ffd54f; min-height: 70px; padding: 12px; background: #2e4a2e; border-radius: 12px; border: 1px solid #4caf50; line-height: 1.4; text-align: center; margin-bottom: 12px; }
+
+        .cube {
+            width: clamp(80px, 20vw, 120px);
+            height: clamp(80px, 20vw, 120px);
+            background: #2e4a2e;
+            border: 3px solid #a5d6a7;
+            border-radius: 20px;
+            margin: 0 auto 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: clamp(2rem, 6vw, 3rem);
+            color: #fff;
+            box-shadow: 0 0 24px #4caf50;
+            transition: transform 0.3s;
+        }
+
+        .result {
+            font-size: clamp(0.95rem, 2.5vw, 1.1rem);
+            color: #ffd54f;
+            min-height: 70px;
+            padding: 12px;
+            background: rgba(46,74,46,0.85);
+            border-radius: 12px;
+            border: 1px solid #4caf50;
+            line-height: 1.4;
+            text-align: center;
+            margin-bottom: 12px;
+        }
+
         .result.success { color: #69f0ae; border-color: #69f0ae; }
         .result.fail { color: #ff5252; border-color: #ff5252; }
         .result.crit { color: #ffd700; border-color: #ffd700; }
         .result.fumble { color: #ff5252; border-color: #ff5252; }
-        table { width: 100%; border-collapse: collapse; font-size: clamp(0.8rem, 2.5vw, 0.95rem); background: #2e4a2e; border-radius: 12px; overflow: hidden; margin-bottom: 12px; }
-        th, td { padding: 8px 6px; border: 1px solid #4caf50; text-align: center; }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+            background: rgba(46,74,46,0.85);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 12px;
+        }
+
+        th, td {
+            padding: 8px 6px;
+            border: 1px solid #4caf50;
+            text-align: center;
+        }
+
         th { background: #388e3c; color: #fff; }
-        .history-title { font-size: 0.95rem; color: #a5d6a7; margin: 8px 0 4px; text-align: center; }
-        .history { font-size: clamp(0.8rem, 2.5vw, 0.95rem); color: #c8e6c9; background: #2e4a2e; border: 1px solid #4caf50; border-radius: 12px; padding: 8px 12px; text-align: center; }
-        @media (min-width: 600px) { .inputs { flex-direction: row; flex-wrap: nowrap; } .input-row { flex: 1 1 0; } }
+
+        .history-title {
+            font-size: 0.95rem;
+            color: #a5d6a7;
+            margin: 8px 0 4px;
+            text-align: center;
+        }
+
+        .history {
+            font-size: clamp(0.8rem, 2.5vw, 0.95rem);
+            color: #c8e6c9;
+            background: rgba(46,74,46,0.85);
+            border: 1px solid #4caf50;
+            border-radius: 12px;
+            padding: 8px 12px;
+            text-align: center;
+        }
+
+        @media (min-width: 600px) {
+            .inputs { flex-direction: row; }
+            .input-row { flex: 1 1 0; }
+        }
     </style>
 </head>
 <body>
     <div class="container">
         <nav class="maoke-menu">
-            <a href="index.html">🎲 Кубик</a>
+            <a href="index.html" class="active">🎲 Кубик</a>
             <a href="classes.html">🛡️ Классы</a>
             <a href="progression.html">📈 Прокачка</a>
         </nav>
