@@ -299,7 +299,6 @@
             }
 
             const hero = { userId, name, race, cls, bio };
-            localStorage.setItem('maokeHero', JSON.stringify(hero));
             displayHero(hero);
 
             status.textContent = 'Отправка данных...';
@@ -313,6 +312,7 @@
             .then(response => response.json())
             .then(data => {
                 if (data.result === 'success') {
+                    localStorage.setItem('maokeHero', JSON.stringify(hero));
                     status.textContent = '✅ Герой зарегистрирован!';
                     status.className = 'status-msg';
                     setTimeout(() => { window.location.href = 'profile.html'; }, 1500);
