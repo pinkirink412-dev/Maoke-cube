@@ -70,12 +70,6 @@
         .btn-secondary { background: #3a3020; color: #e8dfc8; border: 1px solid #8c7a4b; }
         .btn-secondary:hover { background: #4a3e28; }
 
-        .empty-profile {
-            text-align: center; color: #d97a6a; padding: 20px;
-            border: 1px solid #d97a6a; border-radius: 16px;
-            background: rgba(58, 48, 32, 0.85);
-        }
-
         .footer { text-align: center; font-size: 0.8rem; color: #b8a97a; margin-top: 20px; }
         .tags { text-align: center; color: #8c7a4b; font-size: 0.85rem; margin-top: 10px; }
     </style>
@@ -118,21 +112,16 @@
 
         window.onload = function() {
             const saved = localStorage.getItem('maokeHero');
-            const container = document.getElementById('profileContent');
 
+            // ЖЁСТКАЯ ПРОВЕРКА АВТОРИЗАЦИИ:
+            // если герой не зарегистрирован и не вошёл — сразу отправляем на вход
             if (!saved) {
-                container.innerHTML = `
-                    <div class="empty-profile">
-                        <p>❌ Герой ещё не зарегистрирован.</p>
-                        <p style="margin-top:8px;">Вы можете создать нового героя или войти под уже существующим ID.</p>
-                        <a class="btn-primary" href="classes.html">🛡️ Перейти к регистрации</a>
-                        <a class="btn-secondary" href="login.html">🔑 Войти (у меня уже есть герой)</a>
-                    </div>
-                `;
+                window.location.href = 'login.html';
                 return;
             }
 
             const hero = JSON.parse(saved);
+            const container = document.getElementById('profileContent');
             const stats = statsByClass[hero.cls] || '—';
 
             container.innerHTML = `
@@ -145,6 +134,7 @@
                     <div class="profile-line"><span>Характеристики:</span><b>${stats}</b></div>
                     <div class="profile-line"><span>Черты:</span><b>${hero.bio || '—'}</b></div>
                     <a class="btn-secondary" href="classes.html">Изменить героя</a>
+                    <button class="btn-secondary" onclick="logout()" style="margin-top:8px;">🚪 Выйти из аккаунта</button>
                 </div>
                 <div id="maokeBlock">Загрузка Mao'ke...</div>
             `;
@@ -191,6 +181,11 @@
                     console.error(err);
                 });
         };
+
+        function logout() {
+            localStorage.removeItem('maokeHero');
+            window.location.href = 'login.html';
+        }
     </script>
 </body>
 </html>
