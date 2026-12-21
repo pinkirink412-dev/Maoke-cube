@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mao'ke ✦ Вход</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body { overflow-x: hidden; width: 100%; }
+        body {
+            background: #2b2416; color: #e8dfc8; font-family: 'Georgia', 'Times New Roman', serif;
+            padding: 12px; line-height: 1.5; min-height: 100vh;
+            display: flex; align-items: center; justify-content: center;
+            background-image:
+                radial-gradient(circle at 20% 10%, rgba(120, 150, 80, 0.25), transparent 40%),
+                radial-gradient(circle at 80% 90%, rgba(180, 150, 90, 0.2), transparent 45%);
+        }
+        .container { width: 100%; max-width: 480px; }
+        .maoke-menu {
+            display: flex; flex-wrap: wrap; gap: 8px; justify-content: center;
+            background: rgba(43, 36, 22, 0.9); border: 1px solid #8c7a4b;
+            border-radius: 14px; padding: 8px; margin-bottom: 18px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.5);
+        }
+        .maoke-menu a {
+            color: #e8dfc8; text-decoration: none; padding: 8px 14px;
+            border-radius: 10px; background: #3a3020; border: 1px solid #8c7a4b;
+            font-size: 0.9rem; transition: all 0.2s;
+        }
+        .maoke-menu a:hover, .maoke-menu a.active {
+            background: #6f8f4f; color: #1e1a10;
+            box-shadow: 0 0 12px rgba(111, 143, 79, 0.6);
+        }
+        .header { text-align: center; margin-bottom: 18px; }
+        .emoji { font-size: 2em; line-height: 1; margin-bottom: 6px; text-shadow: 0 0 12px #6f8f4f; }
+        h1 { color: #d8c89a; font-size: clamp(1.3rem, 4vw, 1.8rem); line-height: 1.3; }
+        .subtitle { font-size: 0.9rem; color: #b8a97a; margin-top: 6px; }
+        .card {
+            background: rgba(58, 48, 32, 0.85); border: 1px solid #8c7a4b;
+            border-radius: 16px; padding: 18px;
+            box-shadow: 0 4px 16px rgba(0,0,0,0.45);
+        }
+        h2 { color: #f0c060; font-size: 1.15rem; margin-bottom: 10px; }
+        .form-row { display: flex; flex-direction: column; gap: 4px; margin-bottom: 12px; }
+        label { font-size: 0.9rem; color: #d8c89a; }
+        input {
+            width: 100%; padding: 10px; border-radius: 8px;
+            border: 1px solid #8c7a4b; background: #2b2416; color: #f5ebd6;
+            font-size: 1rem; font-family: inherit;
+        }
+        input:focus { outline: none; border-color: #f0c060; }
+        button {
+            width: 100%; padding: 12px; border-radius: 10px; border: none;
+            cursor: pointer; font-size: 1rem; font-weight: bold;
+            background: linear-gradient(180deg, #7f9d5c, #5d7a3f); color: #f5ebd6;
+            transition: all 0.2s; margin-top: 6px;
+        }
+        button:hover { background: linear-gradient(180deg, #8fae68, #6f8f4f); }
+        .status { margin-top: 10px; font-size: 0.9rem; text-align: center; color: #a8d08d; }
+        .status.error { color: #d97a6a; }
+        .link { display: block; text-align: center; margin-top: 12px; color: #d8c89a; font-size: 0.9rem; }
+        .link a { color: #f0c060; text-decoration: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="maoke-menu">
+            <a href="index.html">🎲 Кубик</a>
+            <a href="classes.html">🛡️ Классы</a>
+            <a href="progression.html">📈 Прокачка</a>
+            <a href="profile.html">👤 Кабинет</a>
+            <a href="login.html" class="active">🔑 Вход</a>
+        </nav>
+
+        <div class="header">
+            <div class="emoji">🐉</div>
+            <h1>Mao'ke ✦ Вход для героя</h1>
+            <div class="subtitle">Введите ваш ID, чтобы загрузить данные героя.</div>
+        </div>
+
+        <div class="card">
+            <h2>🔑 Авторизация</h2>
+            <div class="form-row">
+                <label for="loginId">ID игрока (VK/Telegram)</label>
+                <input type="text" id="loginId" placeholder="Например: https://vk.ru/id433692050 или 433692050">
+            </div>
+            <button onclick="login()">Войти</button>
+            <div class="status" id="status"></div>
+            <div class="link">Ещё не зарегистрированы? <a href="classes.html">Создать героя</a></div>
+        </div>
+    </div>
+
+    <script>
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlhlAVKFpR9a-BqQGVU4OD6gJ2M7QoyeHGv69mUqFfISnaayzOSgJ3cqtMA7fy6Nhmrg/exec';
+
+        function login() {
+            const idInput = document.getElementById('loginId');
+            const userId = idInput.value.trim();
+            const status = document.getElementById('status');
+
+            if (!userId) {
+                status.textContent = 'Введите ваш ID.';
+                status.className = 'status error';
+                return;
+            }
+
+            status.textContent = 'Поиск героя...';
+            status.className = 'status';
+
+            fetch(`${SCRIPT_URL}?action=login&userId=${encodeURIComponent(userId)}`)
+                .then(res => res.json())
+                .then(data => {
+                    if (data.result === 'success' && data.hero) {
+                        localStorage.setItem('maokeHero', JSON.stringify(data.hero));
+                        status.textContent = '✅ Герой найден! Переход в кабинет...';
+                        setTimeout(() => { window.location.href = 'profile.html'; }, 1200);
+                    } else {
+                        status.textContent = '❌ ' + (data.message || 'Герой не найден');
+                        status.className = 'status error';
+                    }
+                })
+                .catch(err => {
+                    console.error(err);
+                    status.textContent = '❌ Ошибка соединения. Проверьте интернет и URL.';
+                    status.className = 'status error';
+                });
+        }
+    </script>
+</body>
+</html>
