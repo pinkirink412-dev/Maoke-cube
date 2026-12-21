@@ -216,7 +216,8 @@
                 bonus: bonus,
                 dc: dc,
                 total: total,
-                resultText: resultText
+                resultText: resultText,
+                success: total >= dc
             };
 
             fetch(SCRIPT_URL, {
