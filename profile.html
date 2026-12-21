@@ -104,7 +104,7 @@
     </div>
 
     <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbx_ufGczFW1E0HqyGAE8chXgc4pz46z-hitlsvK3XpGV2q-mmKO7_tm-fUnA40smmiMxw/exec';
+        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlhlAVKFpR9a-BqQGVU4OD6gJ2M7QoyeHGv69mUqFfISnaayzOSgJ3cqtMA7fy6Nhmrg/exec';
 
         const statsByClass = {
             "Варвар": "Сила 15, Ловкость 13, Интеллект 8, Мудрость 12, Харизма 10",
@@ -114,27 +114,6 @@
             "Волшебник": "Сила 8, Ловкость 12, Интеллект 15, Мудрость 14, Харизма 10",
             "Воин": "Сила 15, Ловкость 14, Интеллект 8, Мудрость 10, Харизма 12"
         };
-
-        function setupImages() {
-            document.querySelectorAll('.maoke-image').forEach(img => {
-                const id = img.dataset.id;
-                if (!id) return;
-                const paths = [
-                    `${id}.jpg`, `${id}.png`, `${id}.webp`,
-                    `img/${id}.jpg`, `img/${id}.png`, `img/${id}.webp`
-                ];
-                let i = 0;
-                img.onerror = function() {
-                    i++;
-                    if (i < paths.length) {
-                        img.src = paths[i];
-                    } else {
-                        img.style.display = 'none';
-                    }
-                };
-                img.src = paths[0];
-            });
-        }
 
         window.onload = function() {
             const saved = localStorage.getItem('maokeHero');
@@ -184,10 +163,11 @@
 
                     block.innerHTML = data.data.map(m => {
                         const maokeId = (m["ID Mao'ke"] || '').toString().trim();
+                        const imgSrc = maokeId ? `${maokeId}.jpg` : '';
                         return `
                             <div class="maoke-card">
                                 <h2>🐉 ${m['Кличка'] || maokeId}</h2>
-                                ${maokeId ? `<img class="maoke-image" data-id="${maokeId}" alt="Mao'ke">` : ''}
+                                ${imgSrc ? `<img class="maoke-image" src="${imgSrc}" alt="Mao'ke" onerror="this.style.display='none'">` : ''}
                                 <div class="maoke-line"><span>ID Mao'ke:</span><b>${maokeId || '—'}</b></div>
                                 <div class="maoke-line"><span>Пол:</span><b>${m['Пол'] || '—'}</b></div>
                                 <div class="maoke-line"><span>Союз:</span><b>${m['Союз'] || '—'}</b></div>
@@ -198,8 +178,6 @@
                             </div>
                         `;
                     }).join('');
-
-                    setupImages();
                 })
                 .catch(err => {
                     document.getElementById('maokeBlock').innerHTML = `
