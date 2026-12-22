@@ -61,7 +61,8 @@
             <a href="index.html">🎲 Кубик</a>
             <a href="classes.html">🛡️ Классы</a>
             <a href="progression.html" class="active">📈 Прокачка</a>
-            <a href="login.html">🔑 Вход</a>
+    <a href="profile.html" id="menuProfile">👤 Кабинет</a>
+    <a href="login.html" id="menuLogin">🔑 Вход</a>
         </nav>
 
         <div class="header">
@@ -123,5 +124,22 @@
         <div class="footer">Опыт: 1 ур. — 0 ОО, 2 ур. — 300 ОО, 3 ур. — 900 ОО, 4 ур. — 2 700 ОО, 5 ур. — 6 500 ОО.</div>
         <div class="tags">#Maoke #Maoke_INFO #Mao_ke_классы</div>
     </div>
+            <script>
+  (function() {
+    const saved = localStorage.getItem('maokeHero');
+    const profileLink = document.getElementById('menuProfile');
+    const loginLink = document.getElementById('menuLogin');
+
+    if (saved) {
+      // Герой вошёл: показываем Кабинет, скрываем Вход
+      if (profileLink) profileLink.style.display = '';
+      if (loginLink) loginLink.style.display = 'none';
+    } else {
+      // Герой не вошёл: скрываем Кабинет, показываем Вход
+      if (profileLink) profileLink.style.display = 'none';
+      if (loginLink) loginLink.style.display = '';
+    }
+  })();
+            </script>
 </body>
 </html>
