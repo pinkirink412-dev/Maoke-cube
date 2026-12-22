@@ -124,7 +124,8 @@
             <a href="index.html" class="active">🎲 Кубик</a>
             <a href="classes.html">🛡️ Классы</a>
             <a href="progression.html">📈 Прокачка</a>
-            <a href="login.html">🔑 Вход</a>
+            <a href="profile.html" id="menuProfile">👤 Кабинет</a>
+    <a href="login.html" id="menuLogin">🔑 Вход</a>
         </nav>
 
         <div class="emoji">🐉</div>
@@ -236,5 +237,22 @@
             });
         }
     </script>
+        <script>
+  (function() {
+    const saved = localStorage.getItem('maokeHero');
+    const profileLink = document.getElementById('menuProfile');
+    const loginLink = document.getElementById('menuLogin');
+
+    if (saved) {
+      // Герой вошёл: показываем Кабинет, скрываем Вход
+      if (profileLink) profileLink.style.display = '';
+      if (loginLink) loginLink.style.display = 'none';
+    } else {
+      // Герой не вошёл: скрываем Кабинет, показываем Вход
+      if (profileLink) profileLink.style.display = 'none';
+      if (loginLink) loginLink.style.display = '';
+    }
+  })();
+        </script>
 </body>
 </html>
