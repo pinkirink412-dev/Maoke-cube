@@ -153,23 +153,25 @@
                     }
 
                     block.innerHTML = data.data.map(m => {
-                        const maokeId = (m["ID Mao'ke"] || '').toString().trim();
-                        const imgSrc = maokeId ? `${maokeId}.jpg` : '';
-                        return `
-                            <div class="maoke-card">
-                                <h2>🐉 ${m['Кличка'] || maokeId}</h2>
-                                ${imgSrc ? `<img class="maoke-image" src="${imgSrc}" alt="Mao'ke" onerror="this.style.display='none'">` : ''}
-                                <div class="maoke-line"><span>ID Mao'ke:</span><b>${maokeId || '—'}</b></div>
-                                <div class="maoke-line"><span>Пол:</span><b>${m['Пол'] || '—'}</b></div>
-                                <div class="maoke-line"><span>Союз:</span><b>${m['Союз'] || '—'}</b></div>
-                                <div class="maoke-line"><span>Рост:</span><b>${m['Рост'] || '—'}</b></div>
-                                <div class="maoke-line"><span>Соулмейт:</span><b>${m['Соулмейт'] || '—'}</b></div>
-                                <div class="maoke-line"><span>Редкость:</span><b>${m['Редкость'] || '—'}</b></div>
-                                <div class="maoke-line"><span>Черты:</span><b>${m['Черты'] || '—'}</b></div>
-                                <div class="maoke-line"><span>Уровень:</span><b>${m['Уровень'] || m['УД'] || 0}</b></div>
-                            </div>
-                        `;
-                    }).join('');
+                         block.innerHTML = data.data.map(m => {
+    const maokeId = (m["ID Mao'ke"] || '').toString().trim();
+    const imgSrc = maokeId ? `${maokeId}.jpg` : '';
+    const lvl = m['Уровень'] || m['УД'] || 0;
+    return `
+        <div class="maoke-card">
+            <h2>🐉 ${m['Кличка'] || maokeId}</h2>
+            ${imgSrc ? `<img class="maoke-image" src="${imgSrc}" alt="Mao'ke" onerror="this.style.display='none'">` : ''}
+            <div class="maoke-line"><span>ID Mao'ke:</span><b>${maokeId || '—'}</b></div>
+            <div class="maoke-line"><span>Пол:</span><b>${m['Пол'] || '—'}</b></div>
+            <div class="maoke-line"><span>Союз:</span><b>${m['Союз'] || '—'}</b></div>
+            <div class="maoke-line"><span>Рост:</span><b>${m['Рост'] || '—'}</b></div>
+            <div class="maoke-line"><span>Соулмейт:</span><b>${m['Соулмейт'] || '—'}</b></div>
+            <div class="maoke-line"><span>Редкость:</span><b>${m['Редкость'] || '—'}</b></div>
+            <div class="maoke-line"><span>Уровень:</span><b>${lvl}</b></div>
+            <div class="maoke-line"><span>Черты:</span><b>${m['Черты'] || '—'}</b></div>
+        </div>
+    `;
+}).join('');
                 })
                 .catch(err => {
                     document.getElementById('maokeBlock').innerHTML = `
