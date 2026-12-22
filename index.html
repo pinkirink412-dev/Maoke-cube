@@ -176,29 +176,34 @@
 
     // Проверка, можно ли бросать (по таблице Mao'ke)
     function checkRollAccess() {
-        const savedHero = localStorage.getItem('maokeHero');
-        if (!savedHero) return;
-        const hero = JSON.parse(savedHero);
+    const savedHero = localStorage.getItem('maokeHero');
+    if (!savedHero) return;
+    const hero = JSON.parse(savedHero);
 
-        fetch(`${SCRIPT_URL}?owner=${encodeURIComponent(hero.userId)}`)
-            .then(res => res.json())
-            .then(data => {
-                if (!data || data.result !== 'success' || !data.data || data.data.length === 0) return;
-                const m = data.data[0];
-                const lvl = parseInt(m['Уровень'] || m['УД'] || 0, 10);
-                const ready = (m['Готов к проверке'] || '').toString().toLowerCase() === 'да';
+    const btn = document.querySelector('button[onclick="roll()"]');
+    const resultDiv = document.getElementById('result');
 
-                if (lvl >= 9) {
-                    document.getElementById('result').textContent = '🌟 Достигнут максимальный уровень доверия (9).';
-                    document.getElementById('result').className = 'result crit';
-                    document.querySelector('button[onclick="roll()"]').disabled = true;
-                } else if (lvl > 0 && !ready) {
-                    document.getElementById('result').textContent = '⏳ Условия следующего уровня ещё не выполнены. Кубик заблокирован до подтверждения мастера.';
-                    document.getElementById('result').className = 'result fail';
-                    document.querySelector('button[onclick="roll()"]').disabled = true;
-                }
-            })
-            .catch(err => console.error(err));
+    fetch(`${SCRIPT_URL}?owner=${encodeURIComponent(hero.userId)}`)
+        .then(res => res.json())
+        .then(data => {
+            if (!data || data.result !== 'success' || !data.data || data.data.length === 0) return;
+            const m = data.data[0];
+            const lvl = parseInt(m['Уровень'] || m['УД'] || 0, 10);
+            const ready = (m['Готов к проверке'] || '').toString().toLowerCase() === 'да';
+
+            if (lvl >= 9) {
+                resultDiv.textContent = '🌟 Достигнут максимальный уровень доверия (9).';
+                resultDiv.className = 'result crit';
+                btn.disabled = true;
+            } else if (lvl > 0 && !ready) {
+                resultDiv.textContent = '⏳ Условия следующего уровня ещё не выполнены. Кубик заблокирован до подтверждения мастера.';
+                resultDiv.className = 'result fail';
+                btn.disabled = true;
+            } else {
+                btn.disabled = false;
+            }
+        })
+        .catch(err => console.error(err));
     }
 
     function roll() {
