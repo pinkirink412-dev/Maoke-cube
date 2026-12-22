@@ -158,85 +158,117 @@
             <div class="history" id="history">—</div>
         </div>
     </div>
+<script>
+    const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlhlAVKFpR9a-BqQGVU4OD6gJ2M7QoyeHGv69mUqFfISnaayzOSgJ3cqtMA7fy6Nhmrg/exec';
+    let history = [];
 
-    <script>
-        const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwlhlAVKFpR9a-BqQGVU4OD6gJ2M7QoyeHGv69mUqFfISnaayzOSgJ3cqtMA7fy6Nhmrg/exec';
-        let history = [];
+    window.onload = function() {
+        const saved = localStorage.getItem('maokeHero');
+        if (!saved) {
+            document.getElementById('lockedBlock').style.display = 'block';
+            document.getElementById('cubeBlock').style.display = 'none';
+        } else {
+            document.getElementById('lockedBlock').style.display = 'none';
+            document.getElementById('cubeBlock').style.display = 'block';
+            checkRollAccess();
+        }
+    };
 
-        window.onload = function() {
-            const saved = localStorage.getItem('maokeHero');
-            if (!saved) {
-                document.getElementById('lockedBlock').style.display = 'block';
-                document.getElementById('cubeBlock').style.display = 'none';
-            } else {
-                document.getElementById('lockedBlock').style.display = 'none';
-                document.getElementById('cubeBlock').style.display = 'block';
-            }
-        };
+    // Проверка, можно ли бросать (по таблице Mao'ke)
+    function checkRollAccess() {
+        const savedHero = localStorage.getItem('maokeHero');
+        if (!savedHero) return;
+        const hero = JSON.parse(savedHero);
 
-        function roll() {
-            const savedHero = localStorage.getItem('maokeHero');
-            if (!savedHero) return;
-            const hero = JSON.parse(savedHero);
-
-            const mod = parseInt(document.getElementById('mod').value) || 0;
-            const bonus = parseInt(document.getElementById('bonus').value) || 0;
-            const dc = parseInt(document.getElementById('dc').value) || 18;
-            const d20 = Math.floor(Math.random() * 20) + 1;
-            const total = d20 + mod + bonus;
-
-            let resultText = '', resultClass = '';
-            if (d20 === 20) { resultText = '🌟 КРИТИЧЕСКИЙ УСПЕХ! +50 ОР бонусом!'; resultClass = 'crit'; }
-            else if (d20 === 1) { resultText = '💀 КРИТИЧЕСКИЙ ПРОВАЛ! Потеря 100 ОР + Mao\'ke убегает!'; resultClass = 'fumble'; }
-            else if (total >= dc) { resultText = '✅ УСПЕХ! Уровень повышен.'; resultClass = 'success'; }
-            else { resultText = '❌ ПРОВАЛ. Помеха на следующую проверку.'; resultClass = 'fail'; }
-
-            const cube = document.getElementById('cube');
-            cube.style.transform = 'rotate(360deg)';
-            setTimeout(() => cube.style.transform = 'rotate(0deg)', 300);
-            cube.textContent = d20;
-
-            const resultDiv = document.getElementById('result');
-            resultDiv.textContent = resultText;
-            resultDiv.className = 'result ' + resultClass;
-
-            const tbody = document.getElementById('tableBody');
-            tbody.innerHTML = `<tr><td style="font-size:1.2em;color:#f0c060;font-weight:bold;">${d20}</td><td>${mod >= 0 ? '+' : ''}${mod}</td><td>+${bonus}</td><td style="font-weight:bold;color:${resultClass === 'success' || resultClass === 'crit' ? '#a8d08d' : '#d97a6a'};">${total}</td></tr>`;
-
-            history.unshift(`${d20} (итог ${total})`);
-            if (history.length > 5) history.pop();
-            document.getElementById('history').textContent = history.join(' • ');
-
-            const rollData = {
-                type: 'roll',
-                userId: hero.userId,
-                name: hero.name,
-                cls: hero.cls,
-                d20: d20,
-                mod: mod,
-                bonus: bonus,
-                dc: dc,
-                total: total,
-                resultText: resultText,
-                success: total >= dc
-            };
-
-            fetch(SCRIPT_URL, {
-                method: 'POST',
-                body: JSON.stringify(rollData),
-                headers: { 'Content-Type': 'text/plain' }
-            })
-            .then(response => response.json())
+        fetch(`${SCRIPT_URL}?owner=${encodeURIComponent(hero.userId)}`)
+            .then(res => res.json())
             .then(data => {
-                if (data.result !== 'success') {
-                    console.error('Ошибка отправки броска:', data.message);
+                if (!data || data.result !== 'success' || !data.data || data.data.length === 0) return;
+                const m = data.data[0];
+                const lvl = parseInt(m['Уровень'] || m['УД'] || 0, 10);
+                const ready = (m['Готов к проверке'] || '').toString().toLowerCase() === 'да';
+
+                if (lvl >= 9) {
+                    document.getElementById('result').textContent = '🌟 Достигнут максимальный уровень доверия (9).';
+                    document.getElementById('result').className = 'result crit';
+                    document.querySelector('button[onclick="roll()"]').disabled = true;
+                } else if (lvl > 0 && !ready) {
+                    document.getElementById('result').textContent = '⏳ Условия следующего уровня ещё не выполнены. Кубик заблокирован до подтверждения мастера.';
+                    document.getElementById('result').className = 'result fail';
+                    document.querySelector('button[onclick="roll()"]').disabled = true;
                 }
             })
-            .catch(error => {
-                console.error('Ошибка отправки броска:', error);
-            });
-        }
-    </script>
+            .catch(err => console.error(err));
+    }
+
+    function roll() {
+        const savedHero = localStorage.getItem('maokeHero');
+        if (!savedHero) return;
+        const hero = JSON.parse(savedHero);
+
+        const mod = parseInt(document.getElementById('mod').value) || 0;
+        const bonus = parseInt(document.getElementById('bonus').value) || 0;
+        const dc = parseInt(document.getElementById('dc').value) || 18;
+        const d20 = Math.floor(Math.random() * 20) + 1;
+        const total = d20 + mod + bonus;
+
+        let resultText = '', resultClass = '';
+        if (d20 === 20) { resultText = '🌟 КРИТИЧЕСКИЙ УСПЕХ! +50 ОР бонусом!'; resultClass = 'crit'; }
+        else if (d20 === 1) { resultText = '💀 КРИТИЧЕСКИЙ ПРОВАЛ! Потеря 100 ОР + Mao\'ke убегает!'; resultClass = 'fumble'; }
+        else if (total >= dc) { resultText = '✅ УСПЕХ! Уровень повышен.'; resultClass = 'success'; }
+        else { resultText = '❌ ПРОВАЛ. Помеха на следующую проверку.'; resultClass = 'fail'; }
+
+        const cube = document.getElementById('cube');
+        cube.style.transform = 'rotate(360deg)';
+        setTimeout(() => cube.style.transform = 'rotate(0deg)', 300);
+        cube.textContent = d20;
+
+        const resultDiv = document.getElementById('result');
+        resultDiv.textContent = resultText;
+        resultDiv.className = 'result ' + resultClass;
+
+        const tbody = document.getElementById('tableBody');
+        tbody.innerHTML = `<tr><td style="font-size:1.2em;color:#f0c060;font-weight:bold;">${d20}</td><td>${mod >= 0 ? '+' : ''}${mod}</td><td>+${bonus}</td><td style="font-weight:bold;color:${resultClass === 'success' || resultClass === 'crit' ? '#a8d08d' : '#d97a6a'};">${total}</td></tr>`;
+
+        history.unshift(`${d20} (итог ${total})`);
+        if (history.length > 5) history.pop();
+        document.getElementById('history').textContent = history.join(' • ');
+
+        const rollData = {
+            type: 'roll',
+            userId: hero.userId,
+            name: hero.name,
+            cls: hero.cls,
+            d20: d20,
+            mod: mod,
+            bonus: bonus,
+            dc: dc,
+            total: total,
+            resultText: resultText
+        };
+
+        fetch(SCRIPT_URL, {
+            method: 'POST',
+            body: JSON.stringify(rollData),
+            headers: { 'Content-Type': 'text/plain' }
+        })
+        .then(response => response.json())
+        .then(data => {
+            if (data.result !== 'success') {
+                console.error('Ошибка отправки броска:', data.message);
+            } else if (total >= dc) {
+                // После успеха блокируем кнопку до подтверждения мастера
+                setTimeout(() => {
+                    document.querySelector('button[onclick="roll()"]').disabled = true;
+                    document.getElementById('result').textContent += ' Кубик заблокирован до следующего подтверждения.';
+                }, 500);
+            }
+        })
+        .catch(error => {
+            console.error('Ошибка отправки броска:', error);
+        });
+    }
+</script>
         <script>
   (function() {
     const saved = localStorage.getItem('maokeHero');
